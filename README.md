@@ -417,19 +417,6 @@ Suitable for real-time CPS security
 ## Citation
 
 If you use this work, please cite:
-
-```bibtex
-@inproceedings{Mallaiah2025MLMADS,
-  title     = {ML-based Multiclass Anomaly Detection System for Charge Profile Manipulation Attacks in EV Charging Ecosystem},
-  author    = {Mallaiah, Pradeep Kumar and Saqib, Nazmus and Purohit, Shaurya and Govindarasu, Manimaran},
-  booktitle = {IEEE International Conference on Communications, Control, and Computing Technologies for Smart Grids (SmartGridComm)},
-  year      = {2025}
-}
-
-📌 Citation
-
-If you use this work, please cite:
-
 @inproceedings{Mallaiah2024GSDW,
   title={Data Integrity and Cyberattack Detection using Dynamic Watermarking for Resilient Microgrids},
   author={Mallaiah, Pradeep Kumar and Yadav, Ankit and Ravikumar, Gelli},
