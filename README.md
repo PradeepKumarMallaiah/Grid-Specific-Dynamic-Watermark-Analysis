@@ -7,6 +7,7 @@ This repository accompanies the research paper:
 > **Data Integrity and Cyberattack Detection using Dynamic Watermarking for Resilient Microgrids**  
 > Pradeep Kumar Mallaiah, Ankit Yadav, Gelli Ravikumar  
 > *IEEE PES Innovative Smart Grid Technologies (ISGT), 2024*
+https://ieeexplore.ieee.org/document/10454158
 
 This work proposes an **Observer-System (OS)–based Grid-Specific Dynamic Watermarking (GSDW)** framework for **real-time detection of delay-induced cyberattacks** (e.g., replay attacks and denial-of-service attacks) in **DC microgrid (DCMG)** systems.
 
@@ -202,6 +203,12 @@ The proposed **GSDW converts stealthy cyberattacks into detectable residuals wit
 - Scalable to multi-microgrid systems  
 - Extendable to AC microgrids  
 - Suitable for real-time CPS security deployment  
+
+---
+
+## 🤝 Acknowledgment
+
+This work was conducted at **Iowa State University**, with valuable insights from collaborators in **cyber-physical systems security** and **smart grid research**.
 
 ---
 
