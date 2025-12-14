@@ -9,6 +9,7 @@ This repository accompanies the research paper:
 > *IEEE PES Innovative Smart Grid Technologies (ISGT), 2024*
 > https://ieeexplore.ieee.org/document/10454158
 
+
 This work proposes an **Observer-System (OS)–based Grid-Specific Dynamic Watermarking (GSDW)** framework for **real-time detection of delay-induced cyberattacks** (e.g., replay attacks and denial-of-service attacks) in **DC microgrid (DCMG)** systems.
 
 The proposed method enhances **data integrity, cyberattack observability, and system resilience** while **preserving normal power system operation**.
