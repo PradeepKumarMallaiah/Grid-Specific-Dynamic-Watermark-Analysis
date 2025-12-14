@@ -8,9 +8,9 @@ This repository accompanies the research paper:
 > Pradeep Kumar Mallaiah, Ankit Yadav, Gelli Ravikumar  
 > *IEEE PES Innovative Smart Grid Technologies (ISGT), 2024*
 
-This work proposes an **Observer-System (OS)–based Grid-Specific Dynamic Watermarking (GSDW)** framework for **real-time detection of delay-induced cyberattacks** (e.g., replay attacks, denial-of-service attacks) in **DC microgrid (DCMG)** systems.
+This work proposes an **Observer-System (OS)–based Grid-Specific Dynamic Watermarking (GSDW)** framework for **real-time detection of delay-induced cyberattacks** (e.g., replay attacks and denial-of-service attacks) in **DC microgrid (DCMG)** systems.
 
-The proposed approach enhances **data integrity, attack observability, and cyber-physical resilience** while **preserving normal power system operation**.
+The proposed method enhances **data integrity, cyberattack observability, and system resilience** while **preserving normal power system operation**.
 
 ---
 
@@ -28,7 +28,7 @@ Traditional **Consensus Control (CC)** strategies fail to detect such attacks be
 2. Steady-state attacks remain undetected  
 3. Control actions are corrupted before instability becomes visible  
 
-This repository addresses these limitations by embedding **Grid-Specific Dynamic Watermarks (GSDW)** into power measurements and applying **observer-based residual analysis** for early, real-time attack detection.
+This repository addresses these limitations by embedding **Grid-Specific Dynamic Watermarks (GSDW)** into power measurements and performing **observer-based residual analysis** for early, real-time cyberattack detection.
 
 ---
 
@@ -59,33 +59,33 @@ The implemented framework consists of the following components:
 
 ### 🔹 De-Watermarking Subsystem (DWS)
 - Removes GSDW prior to control actions  
-- Preserves control and operational integrity
+- Preserves control integrity and system stability
 
 ### 🔹 Observer System (OS)
 - Uses **Kalman-filter–based state estimation**  
-- Generates **non-zero residuals under attack**
+- Generates **non-zero residuals under cyberattack**
 
 ### 🔹 Consensus Control (CC)
-- Coordinates load sharing across microgrids  
+- Coordinates proportional load sharing across microgrids  
 
-This closed-loop **cyber-physical system (CPS)** architecture enables **early and reliable attack detection**.
+This closed-loop **cyber-physical system (CPS)** architecture enables **early and reliable cyberattack detection**.
 
 ---
 
 ## 🔐 Threat Model
 
-The repository focuses on **delay-induced replay attacks**, where:
+This repository focuses on **delay-induced replay attacks**, where:
 
 - Communication signals are delayed and replayed  
 - Attacked signals remain statistically similar to normal signals  
-- System instability appears only after load changes  
+- System instability appears only after load disturbances  
 
 ### Attack Configuration
 - Communication delay: `t₀ = 0.1 s`  
 - Attack initiation: `t = 3 s`  
 - Load change: `t = 4 s`
 
-Without GSDW, such attacks remain undetected until **catastrophic instability** occurs.
+Without GSDW, such attacks remain **undetected until catastrophic instability occurs**.
 
 ---
 
@@ -95,51 +95,64 @@ Without GSDW, such attacks remain undetected until **catastrophic instability** 
 
 - Generated from **signature-based images**  
 - Uses **Discrete Wavelet Transform (DWT)**  
-- Converted into time-series watermark  
+- Converted into a time-series watermark  
 - Zero-average power  
-- Periodic (0.02 s)  
-- Difficult to predict or replicate  
+- Periodic with **0.02 s** cycle  
+- Difficult to predict or replicate by adversaries  
 
-### Watermark Injection
+---
 
-\[
-V_i'(t) = V_i(t) + \text{GSDW}(t)
-\]
+### 🔹 Watermark Injection
 
-\[
-I_i'(t) = I_i(t) + \text{GSDW}(t)
-\]
+The watermark is injected into voltage and current measurements as:
 
-### Watermark Removal
+$$
+V_i'(t) = V_i(t) + GSDW(t)
+$$
 
-\[
-V_i(t) = V_i'(t) - \text{GSDW}(t)
-\]
+$$
+I_i'(t) = I_i(t) + GSDW(t)
+$$
 
-\[
-I_i(t) = I_i'(t) - \text{GSDW}(t)
-\]
+where:
+- $V_i(t)$, $I_i(t)$ are original voltage and current signals  
+- $V_i'(t)$, $I_i'(t)$ are watermarked measurements  
+- $GSDW(t)$ is the grid-specific dynamic watermark  
 
-This guarantees **no distortion of power measurements** while enabling **robust attack detection**.
+---
+
+### 🔹 Watermark Removal
+
+Before control action, the watermark is removed as:
+
+$$
+V_i(t) = V_i'(t) - GSDW(t)
+$$
+
+$$
+I_i(t) = I_i'(t) - GSDW(t)
+$$
+
+This guarantees **no distortion of power measurements** while enabling robust cyberattack detection.
 
 ---
 
 ## 📊 Detection Principle
 
-The observer system computes residuals:
+The observer system computes voltage and current residuals:
 
-\[
+$$
 V_{\text{err}}(t) = V_{\text{out}}(t) - \hat{V}_{\text{out}}(t)
-\]
+$$
 
-\[
+$$
 I_{\text{err}}(t) = I_{\text{out}}(t) - \hat{I}_{\text{out}}(t)
-\]
+$$
 
 ### Key Properties
 - Residuals remain near zero during normal operation  
 - **Non-zero residuals appear immediately under attack**  
-- Enables detection **before instability propagates**
+- Enables detection **before instability propagates into the physical layer**
 
 ---
 
@@ -168,7 +181,7 @@ I_{\text{err}}(t) = I_{\text{out}}(t) - \hat{I}_{\text{out}}(t)
 | Power signal distortion | ❌ High | ✅ Low |
 | Load-change resilience | ❌ Poor | ✅ Stable |
 
-The proposed **GSDW converts stealthy attacks into detectable residuals within milliseconds**.
+The proposed **GSDW converts stealthy cyberattacks into detectable residuals within milliseconds**.
 
 ---
 
@@ -177,7 +190,7 @@ The proposed **GSDW converts stealthy attacks into detectable residuals within m
 1. Open MATLAB (**R2023a or later**)  
 2. Load the DCMG Simulink model  
 3. Select scenario (Normal / Attack / GSDW)  
-4. Run simulation  
+4. Run the simulation  
 5. Observe voltage and current residuals  
 
 ---
@@ -185,7 +198,7 @@ The proposed **GSDW converts stealthy attacks into detectable residuals within m
 ## 🧩 Practical Relevance
 
 - No additional hardware required  
-- No modification to primary control  
+- No modification to primary control loops  
 - Scalable to multi-microgrid systems  
 - Extendable to AC microgrids  
 - Suitable for real-time CPS security deployment  
