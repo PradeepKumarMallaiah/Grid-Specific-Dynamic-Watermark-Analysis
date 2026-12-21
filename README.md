@@ -47,6 +47,18 @@ This repository addresses these limitations by embedding **Grid-Specific Dynamic
 
 ## 🏗️ System Architecture
 
+<p align="center">
+  <img src="images/DCMG_Architecture.png"
+       alt="DC Microgrid System Architecture"
+       width="850">
+</p>
+
+<p align="center">
+  <em>Figure 1. DC microgrid system architecture
+  incorporating grid-specific dynamic watermarking
+  for cyberattack detection.</em>
+</p>
+
 The implemented framework consists of the following components:
 
 ### 🔹 DC Microgrid (DCMG) Models
