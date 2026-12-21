@@ -6,9 +6,8 @@ This repository accompanies the research paper:
 
 > **Data Integrity and Cyberattack Detection using Dynamic Watermarking for Resilient Microgrids**  
 > Pradeep Kumar Mallaiah, Ankit Yadav, Gelli Ravikumar  
-> *IEEE PES Innovative Smart Grid Technologies (ISGT), 2024*
+> *IEEE PES Innovative Smart Grid Technologies (ISGT), 2024*  
 > https://ieeexplore.ieee.org/document/10454158
-
 
 This work proposes an **Observer-System (OS)–based Grid-Specific Dynamic Watermarking (GSDW)** framework for **real-time detection of delay-induced cyberattacks** (e.g., replay attacks and denial-of-service attacks) in **DC microgrid (DCMG)** systems.
 
@@ -48,38 +47,51 @@ This repository addresses these limitations by embedding **Grid-Specific Dynamic
 ## 🏗️ System Architecture
 
 <p align="center">
-  <img src="images/DCMG_Architecture.png"
-       alt="DC Microgrid System Architecture"
+  <img src="https://pradeepkumarmallaiah.github.io/images/Grid_Dyna/Architecture.png"
+       alt="Observer-Based GSDW System Architecture"
        width="850">
 </p>
 
 <p align="center">
-  <em>Figure 1. DC microgrid system architecture
-  incorporating grid-specific dynamic watermarking
-  for cyberattack detection.</em>
+  <em>Figure 1. Architecture of the proposed observer-system-based grid-specific dynamic watermarking framework for resilient DC microgrids.</em>
 </p>
 
 The implemented framework consists of the following components:
 
 ### 🔹 DC Microgrid (DCMG) Models
+
 - Each microgrid employs a **PID controller** for voltage regulation  
 - Supports **multi-microgrid configurations** (MG-1 to MG-n)
 
+<p align="center">
+  <img src="https://pradeepkumarmallaiah.github.io/images/Grid_Dyna/circuit.png"
+       alt="Equivalent DC Microgrid Circuit Model"
+       width="750">
+</p>
+
+<p align="center">
+  <em>Figure 2. Equivalent DC microgrid connected to the power system network.</em>
+</p>
+
 ### 🔹 Watermarking Subsystem (WS)
+
 - Injects **GSDW** into voltage and current measurements  
 - Ensures:
   - Zero-mean power  
   - Periodicity of **0.02 s**
 
 ### 🔹 De-Watermarking Subsystem (DWS)
+
 - Removes GSDW prior to control actions  
 - Preserves control integrity and system stability
 
 ### 🔹 Observer System (OS)
+
 - Uses **Kalman-filter–based state estimation**  
 - Generates **non-zero residuals under cyberattack**
 
 ### 🔹 Consensus Control (CC)
+
 - Coordinates proportional load sharing across microgrids  
 
 This closed-loop **cyber-physical system (CPS)** architecture enables **early and reliable cyberattack detection**.
@@ -95,6 +107,7 @@ This repository focuses on **delay-induced replay attacks**, where:
 - System instability appears only after load disturbances  
 
 ### Attack Configuration
+
 - Communication delay: `t₀ = 0.1 s`  
 - Attack initiation: `t = 3 s`  
 - Load change: `t = 4 s`
@@ -114,6 +127,30 @@ Without GSDW, such attacks remain **undetected until catastrophic instability oc
 - Periodic with **0.02 s** cycle  
 - Difficult to predict or replicate by adversaries  
 
+### 🔹 GSDW Signal Design Procedure
+
+<p align="center">
+  <img src="https://pradeepkumarmallaiah.github.io/images/Grid_Dyna/Design.png"
+       alt="Grid-Specific Dynamic Watermark Design Procedure"
+       width="850">
+</p>
+
+<p align="center">
+  <em>Figure 3. Design procedure for generating the grid-specific dynamic watermark signal.</em>
+</p>
+
+### 🔹 MATLAB Representation of the GSDW Signal
+
+<p align="center">
+  <img src="https://pradeepkumarmallaiah.github.io/images/Grid_Dyna/Wm.png"
+       alt="MATLAB Plot of the GSDW Signal"
+       width="750">
+</p>
+
+<p align="center">
+  <em>Figure 4. MATLAB representation of the generated grid-specific dynamic watermark signal.</em>
+</p>
+
 ---
 
 ### 🔹 Watermark Injection
@@ -129,6 +166,7 @@ I_i'(t) = I_i(t) + GSDW(t)
 $$
 
 where:
+
 - $V_i(t)$, $I_i(t)$ are original voltage and current signals  
 - $V_i'(t)$, $I_i'(t)$ are watermarked measurements  
 - $GSDW(t)$ is the grid-specific dynamic watermark  
@@ -164,6 +202,7 @@ I_{\text{err}}(t) = I_{\text{out}}(t) - \hat{I}_{\text{out}}(t)
 $$
 
 ### Key Properties
+
 - Residuals remain near zero during normal operation  
 - **Non-zero residuals appear immediately under attack**  
 - Enables detection **before instability propagates into the physical layer**
@@ -178,7 +217,20 @@ $$
 - Sample time: **50 μs**  
 - Two interconnected DC microgrids  
 
+### 🔹 Interconnected DC Microgrid Case Study
+
+<p align="center">
+  <img src="https://pradeepkumarmallaiah.github.io/images/Grid_Dyna/Case.png"
+       alt="Interconnected DC Microgrid GSDW Case Study"
+       width="850">
+</p>
+
+<p align="center">
+  <em>Figure 5. Proposed observer-system-based GSDW detection framework with two interconnected DC microgrids in the presence of a replay attack.</em>
+</p>
+
 ### Evaluated Scenarios
+
 1. Normal operation  
 2. Replay attack without GSDW  
 3. Replay attack with GSDW  
@@ -186,6 +238,68 @@ $$
 ---
 
 ## 📈 Key Results
+
+### 🔹 Scenario 1: Normal Operation
+
+<p align="center">
+  <img src="https://pradeepkumarmallaiah.github.io/images/Grid_Dyna/FinalNormal.png"
+       alt="DC Microgrid Response During Normal Operation"
+       width="850">
+</p>
+
+<p align="center">
+  <em>Figure 6. Balanced load distribution in MG-1 and MG-2 during normal operation without attacks and GSDW, including a load change at t = 4 s.</em>
+</p>
+
+### 🔹 Scenario 2: Replay Attack Without GSDW
+
+<p align="center">
+  <img src="https://pradeepkumarmallaiah.github.io/images/Grid_Dyna/FinalAttack.png"
+       alt="DC Microgrid Response Under Replay Attack Without GSDW"
+       width="850">
+</p>
+
+<p align="center">
+  <em>Figure 7. Existing system's inability to detect replay attack dynamics at t = 3 s, followed by undesirable behavior after a load change in the absence of GSDW.</em>
+</p>
+
+### 🔹 Scenario 3: Replay Attack With GSDW
+
+<p align="center">
+  <img src="https://pradeepkumarmallaiah.github.io/images/Grid_Dyna/FinalGSDW.png"
+       alt="Real-Time Replay Attack Detection Using GSDW"
+       width="850">
+</p>
+
+<p align="center">
+  <em>Figure 8. Real-time detection of a replay attack through non-zero observer residuals at t = 3 s using the proposed GSDW signal.</em>
+</p>
+
+### 🔹 Comparative Observer System Performance
+
+<p align="center">
+  <img src="https://pradeepkumarmallaiah.github.io/images/Grid_Dyna/Result.png"
+       alt="Comparative Observer System Performance"
+       width="850">
+</p>
+
+<p align="center">
+  <em>Figure 9. Observer system behavior for DCMG-1 and DCMG-2 across different operating and attack scenarios.</em>
+</p>
+
+### 🔹 Consensus Controller Performance
+
+<p align="center">
+  <img src="https://pradeepkumarmallaiah.github.io/images/Grid_Dyna/CCC.png"
+       alt="Consensus Controller Voltage and Current Performance"
+       width="850">
+</p>
+
+<p align="center">
+  <em>Figure 10. Voltage and current responses at the consensus controller under different operating and attack scenarios.</em>
+</p>
+
+### 🔹 Comparative Performance Summary
 
 | Feature | Without GSDW | With GSDW |
 |------|--------------|-----------|
@@ -236,3 +350,4 @@ If you use this work, please cite:
   booktitle={IEEE PES Innovative Smart Grid Technologies (ISGT)},
   year={2024}
 }
+```
